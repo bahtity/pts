@@ -464,16 +464,9 @@
         "evidence",
         "challenges",
         "questions",
-        "actions",
-        "analysis",
-        "response",
-        "solution"
+        "actions"
       ],
-      "instructorSections": [
-        "analysis",
-        "response",
-        "solution"
-      ]
+      "instructorSections": []
     },
     "fs-02": {
       "label": "ui.label.fictional",
@@ -487,16 +480,9 @@
         "evidence",
         "challenges",
         "questions",
-        "actions",
-        "analysis",
-        "response",
-        "solution"
+        "actions"
       ],
-      "instructorSections": [
-        "analysis",
-        "response",
-        "solution"
-      ]
+      "instructorSections": []
     },
     "fs-03": {
       "label": "ui.label.fictional",
@@ -510,16 +496,9 @@
         "evidence",
         "challenges",
         "questions",
-        "actions",
-        "analysis",
-        "response",
-        "solution"
+        "actions"
       ],
-      "instructorSections": [
-        "analysis",
-        "response",
-        "solution"
-      ]
+      "instructorSections": []
     },
     "fs-04": {
       "label": "ui.label.fictional",
@@ -533,16 +512,9 @@
         "evidence",
         "challenges",
         "questions",
-        "actions",
-        "analysis",
-        "response",
-        "solution"
+        "actions"
       ],
-      "instructorSections": [
-        "analysis",
-        "response",
-        "solution"
-      ]
+      "instructorSections": []
     },
     "fs-05": {
       "label": "ui.label.fictional",
@@ -556,16 +528,9 @@
         "evidence",
         "challenges",
         "questions",
-        "actions",
-        "analysis",
-        "response",
-        "solution"
+        "actions"
       ],
-      "instructorSections": [
-        "analysis",
-        "response",
-        "solution"
-      ]
+      "instructorSections": []
     },
     "fs-06": {
       "label": "ui.label.fictional",
@@ -579,16 +544,9 @@
         "evidence",
         "challenges",
         "questions",
-        "actions",
-        "analysis",
-        "response",
-        "solution"
+        "actions"
       ],
-      "instructorSections": [
-        "analysis",
-        "response",
-        "solution"
-      ]
+      "instructorSections": []
     },
     "fs-07": {
       "label": "ui.label.fictional",
@@ -602,16 +560,9 @@
         "evidence",
         "challenges",
         "questions",
-        "actions",
-        "analysis",
-        "response",
-        "solution"
+        "actions"
       ],
-      "instructorSections": [
-        "analysis",
-        "response",
-        "solution"
-      ]
+      "instructorSections": []
     },
     "fs-08": {
       "label": "ui.label.fictional",
@@ -625,16 +576,9 @@
         "evidence",
         "challenges",
         "questions",
-        "actions",
-        "analysis",
-        "response",
-        "solution"
+        "actions"
       ],
-      "instructorSections": [
-        "analysis",
-        "response",
-        "solution"
-      ]
+      "instructorSections": []
     }
   },
   "glossaryOrder": [
