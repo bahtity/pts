@@ -1,0 +1,191 @@
+/* In-browser slide presenter (views-present.js) and the embedded content page (?embed) */
+
+/* ---------- Embedded course page: content only ---------- */
+html.embed .app-header,
+html.embed .app-footer,
+html.embed .skip-link,
+html.embed .split--panes > .pane--aside,
+html.embed .split--panes > .pane-resizer { display: none; }
+html.embed .split--panes { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Presenter ---------- */
+html.presenting .app-header,
+html.presenting .app-footer { display: none; }
+html.presenting, html.presenting body { overflow: hidden; }
+.present__wait { padding: var(--sp-6); text-align: center; }
+.present {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  background: #0B1B33;
+  color: #E7EDF6;
+  outline: none;
+}
+.present__stage, .present__next {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+}
+.present__stage { cursor: pointer; }
+.present__content { display: none; inline-size: 100%; block-size: 100%; border: 0; background: var(--bg); }
+.present.with-content { grid-template-columns: minmax(0, var(--present-split, 61%)) 10px minmax(0, 1fr); }
+/* divider between the slides and the course material (drag; arrow keys when focused; double-click resets) */
+.present__split { display: none; position: relative; cursor: col-resize; touch-action: none; outline: none; }
+.present__split::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 4px; inline-size: 2px; background: #1747A6; }
+.present__split::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-start: 2px; inline-size: 6px; block-size: 44px; margin-block-start: -22px; border-radius: 3px; background: #9FB0C8; }
+.present__split:hover::before, .present__split:focus-visible::before, .present.is-resizing .present__split::before { inset-inline-start: 3px; inline-size: 4px; background: #F2B94B; }
+.present__split:hover::after, .present__split:focus-visible::after, .present.is-resizing .present__split::after { background: #F2B94B; }
+.present.with-content > .present__split, .present--presenter .present__split { display: block; }
+.present.is-resizing, .present.is-resizing * { cursor: col-resize; user-select: none; }
+.present.is-resizing iframe { pointer-events: none; }
+.present.with-content > .present__content { display: block; }
+
+/* slide canvas, scaled into its frame */
+.ps-holder { position: relative; overflow: hidden; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45); }
+.ps-slide { position: absolute; inset-block-start: 0; transform-origin: 0 0; overflow: hidden; direction: ltr; font-family: Arial, sans-serif; color: #000; }
+.ps-item { position: absolute; box-sizing: border-box; margin: 0; }
+.ps-text { display: flex; flex-direction: column; overflow: visible; line-height: 1.2; }
+.ps-inner { min-inline-size: 0; }
+.ps-p { margin: 0; overflow-wrap: break-word; }
+.ps-bullet { display: inline-block; text-indent: 0; }
+.ps-line { overflow: visible; }
+.ps-link { cursor: pointer; }
+.ps-link:hover { background: rgba(23, 71, 166, 0.08); }
+.ps-table { border-collapse: collapse; table-layout: fixed; line-height: 1.2; }
+.ps-table td { padding: 5px 10px; box-sizing: border-box; overflow-wrap: break-word; }
+
+/* toolbar */
+.present__bar {
+  position: fixed;
+  inset-block-end: 14px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(11, 27, 51, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.25s;
+  z-index: 2;
+}
+:root[dir="rtl"] .present__bar { transform: translateX(50%); }
+.present.bar-hidden .present__bar { opacity: 0; pointer-events: none; }
+.present.bar-hidden { cursor: none; }
+.present__btn, .present__count {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 40px;
+  block-size: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.present__btn:hover, .present__count:hover { background: rgba(255, 255, 255, 0.12); }
+.present__btn[aria-pressed="true"] { background: rgba(92, 200, 226, 0.25); }
+.present__btn svg { inline-size: 20px; block-size: 20px; }
+.present__btn:focus-visible, .present__count:focus-visible { outline: 2px solid #5CC8E2; outline-offset: 2px; }
+.present__sep { inline-size: 1px; block-size: 24px; background: rgba(255, 255, 255, 0.2); margin-inline: 4px; }
+.present__jump { inline-size: 5em; block-size: 34px; text-align: center; border-radius: 999px; border: 1px solid #5CC8E2; background: #0B1B33; color: #fff; font: inherit; }
+.present__timer { padding-inline: 10px; font-variant-numeric: tabular-nums; font-weight: 700; color: #F2B94B; }
+
+/* presenter window */
+.present--presenter .present__grid {
+  display: grid;
+  /* slides column (current, next, notes) narrow; the course material takes about two thirds of the width */
+  grid-template-columns: minmax(0, var(--present-split, 33%)) 10px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 14px 4px;
+  padding: 14px 14px 72px;
+  block-size: 100%;
+  box-sizing: border-box;
+}
+.present--presenter .present__main { display: grid; grid-template-rows: minmax(0, 1.15fr) auto minmax(0, 0.75fr) minmax(0, 1fr); gap: 6px; min-block-size: 0; }
+.present--presenter .present__main > .present__notes { margin-block-start: 6px; }
+.present--presenter .present__side { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 6px; min-block-size: 0; }
+.present--presenter .present__content { display: block; border-radius: 8px; }
+.present__label { margin: 0; font-size: 0.85rem; color: #9FB0C8; font-weight: 600; }
+.present__notes { overflow: auto; padding: 10px 14px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); }
+.present__notes-text { white-space: pre-wrap; font-size: 1.15rem; line-height: 1.6; margin-block-start: 6px; }
+
+/* short messages over the slides */
+.present__toast {
+  position: fixed;
+  inset-block-start: 16px;
+  inset-inline: 16px;
+  margin-inline: auto;
+  max-inline-size: 760px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(11, 27, 51, 0.92);
+  border: 1px solid rgba(92, 200, 226, 0.5);
+  color: #E7EDF6;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 3;
+}
+.present__toast.is-on { opacity: 1; }
+
+/* the presenting guide (dialog in the presenter, page at #/present-help) */
+.present-help { max-inline-size: min(860px, 94vw); }
+.present-help h3, .present-guide h3 { margin-block: var(--sp-4) var(--sp-1); font-size: var(--fs-md); }
+.present-guide { padding: var(--sp-5); }
+.present-guide > h3:first-child { margin-block-start: 0; }
+.present-help kbd, .present-guide kbd { display: inline-block; min-inline-size: 1.6em; padding: 0 6px; border: 1px solid var(--border-strong); border-block-end-width: 2px; border-radius: 5px; background: var(--bg-sunken); font: inherit; font-size: 0.9em; text-align: center; }
+.present-help table, .present-guide table { border-collapse: collapse; }
+.present-help td, .present-guide td { padding: 4px 10px; border-block-end: 1px solid var(--border); vertical-align: top; }
+
+/* printing: one slide per page, the page being the slide size (set by the presenter) */
+.present__print { position: absolute; inset-inline-start: -99999px; inset-block-start: 0; }
+@media print {
+  html.presenting, html.presenting body { overflow: visible; background: #fff; }
+  .present { position: static; display: block; background: #fff; }
+  .present > :not(.present__print), .present__grid, .present__bar { display: none !important; }
+  .present__print { position: static; }
+  .ps-page { position: relative; inline-size: 13.33in; block-size: 7.5in; overflow: hidden; break-after: page; }
+  .ps-page .ps-slide { transform: scale(0.96); } /* 100 px per inch on screen → 96 px per inch on paper */
+}
+
+/* "Move the slides to the second screen": one more click after Chrome's permission prompt (views-present.js) */
+.present__move {
+  position: fixed;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 28px;
+  border: 2px solid #5CC8E2;
+  border-radius: 14px;
+  background: #0B1B33;
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+[dir="rtl"] .present__move { transform: translate(50%, -50%); }
+.present__move svg { inline-size: 28px; block-size: 28px; }
+.present__move:hover, .present__move:focus-visible { background: #1747A6; outline: 3px solid #FFFFFF; outline-offset: 3px; }
+.present__move[hidden] { display: none; }
+@media print { .present__move { display: none; } }

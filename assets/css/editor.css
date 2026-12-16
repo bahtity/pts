@@ -1,0 +1,26 @@
+/* Wording and translation editor */
+.editor { padding: var(--sp-5); }
+.editor-head h1 { margin: 0 0 var(--sp-2); }
+.editor-tools { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-block: var(--sp-3); }
+.editor-tools .search-page__input { inline-size: auto; min-inline-size: 220px; }
+.editor-body { display: grid; gap: var(--sp-4); }
+@media (min-width: 960px) {
+  .editor-body { grid-template-columns: 420px minmax(0, 1fr); align-items: start; }
+  .editor-side { position: sticky; inset-block-start: var(--sp-3); max-block-size: calc(100vh - 2 * var(--sp-3)); overflow-y: auto; }
+}
+.editor-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: var(--fs-sm); }
+.editor-list__group { font-weight: 700; color: var(--accent); margin-block-start: var(--sp-3); }
+.editor-list__item button { display: grid; gap: 2px; inline-size: 100%; text-align: start; padding: var(--sp-2); border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.editor-list__item button:hover { background: var(--bg-sunken); }
+.editor-list__item.is-current button { border-color: var(--accent); background: var(--accent-soft); }
+.editor-list__item.is-changed .editor-list__key::after { content: " ●"; color: var(--tone-risk); }
+.editor-list__key { font-family: ui-monospace, Consolas, monospace; font-size: var(--fs-xs); color: var(--text-muted); }
+.editor-list__text { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.editor-pane { display: grid; gap: var(--sp-3); }
+.editor-pane__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2); align-items: center; }
+.editor-pane__key { font-family: ui-monospace, Consolas, monospace; font-size: var(--fs-xs); color: var(--text-muted); }
+.editor-pane__label { font-weight: 600; }
+.editor-pane__input { inline-size: 100%; min-block-size: 12rem; padding: var(--sp-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font: inherit; line-height: 1.7; resize: vertical; }
+.editor-pane__warns { margin: 0; padding-inline-start: var(--sp-5); color: var(--tone-threat); font-size: var(--fs-sm); }
+.editor-pane__preview, .editor-pane__original { padding: var(--sp-3); border: 1px dashed var(--border); border-radius: var(--radius-sm); }
+.editor-pane__original { opacity: 0.8; }

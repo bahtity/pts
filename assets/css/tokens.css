@@ -1,0 +1,265 @@
+/* Design tokens. Brand palette from 10-visual-design.md; semantic tokens are what components use.
+   Text-bearing tones are darkened (light theme) or lightened (dark theme) from the palette to meet WCAG 2.2 AA. */
+
+:root {
+  /* Palette (starting values, used for fills and diagram strokes) */
+  --c-navy: #0B1B33;
+  --c-blue: #1747A6;
+  --c-cyan: #17A2C4;
+  --c-teal: #0F8B7E;
+  --c-purple: #6B4FBF;
+  --c-amber: #C98A00;
+  --c-red: #C23B3B;
+  --c-surface: #F6F8FB;
+
+  /* Surfaces and text (light) */
+  --bg: #F6F8FB;
+  --bg-elev: #FFFFFF;
+  --bg-sunken: #EDF1F7;
+  --border: #D5DCE7;
+  --border-strong: #AEB9CA;
+  --text: #0B1B33;
+  --text-muted: #46556B;
+  --text-faint: #5D6B80;
+
+  --accent: #1747A6;
+  --accent-hover: #123A88;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: #E6EDFB;
+  --link: #1747A6;
+  --focus-ring: #1747A6;
+
+  --header-bg: #0B1B33;
+  --header-text: #F2F5FA;
+  --header-muted: #B6C2D6;
+
+  /* Semantic tones: text-safe colour + soft background */
+  --tone-flow: #0E7590;      --tone-flow-soft: #E2F4F9;      /* data flow (cyan) */
+  --tone-crypto: #6B4FBF;    --tone-crypto-soft: #EFEBFA;    /* keys and crypto (purple) */
+  --tone-threat: #B23434;    --tone-threat-soft: #FBEAEA;    /* threat, attack path (red) */
+  --tone-control: #0B7065;   --tone-control-soft: #E1F3F0;   /* control, secure state (teal) */
+  --tone-risk: #865900;      --tone-risk-soft: #FCF2DA;      /* warning, risk (amber) */
+  --tone-placeholder: #7A4E00; --tone-placeholder-soft: #FFF4D6;
+  /* Competency chips C1–C8: one hue each (text on tint ≥ 4.5:1) */
+  --comp-1: #1747A6; --comp-1-bg: #E4ECFB;
+  --comp-2: #0B6B60; --comp-2-bg: #DCF2EE;
+  --comp-3: #5A3EAE; --comp-3-bg: #ECE6FA;
+  --comp-4: #7A4F00; --comp-4-bg: #FBEDCC;
+  --comp-5: #A42A2A; --comp-5-bg: #FBE5E5;
+  --comp-6: #0B6580; --comp-6-bg: #DCF0F7;
+  --comp-7: #962A6B; --comp-7-bg: #FAE2EF;
+  --comp-8: #2E6611; --comp-8-bg: #E3F2D8;
+
+  /* Type */
+  --font-sans: "PTC Sans", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+  --fs-base: 1rem;
+  --fs-sm: 0.889rem;
+  --fs-xs: 0.79rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.266rem;
+  --fs-xl: 1.602rem;
+  --fs-2xl: 2.027rem;
+  --fs-3xl: 2.566rem;
+  --lh-body: 1.6;
+  --lh-tight: 1.3;
+
+  /* Space, radius, elevation */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow-1: 0 1px 2px rgba(11, 27, 51, 0.06), 0 1px 3px rgba(11, 27, 51, 0.08);
+  --shadow-2: 0 4px 12px rgba(11, 27, 51, 0.08), 0 2px 4px rgba(11, 27, 51, 0.06);
+
+  --content-max: none; /* pages use the full window width */
+  --print-preview-max: 1000px; /* on-screen preview of print documents (A4-like measure) */
+  --header-h: 60px;
+
+  color-scheme: light;
+}
+
+/* Arabic: one step larger body size and a taller line height for legibility */
+:root[lang="ar"] {
+  --fs-base: 1.0625rem;
+  --lh-body: 1.75;
+  --lh-tight: 1.45;
+}
+
+/* Dark theme: explicit choice */
+:root[data-theme="dark"] {
+  --bg: #0A1322;
+  --bg-elev: #111E33;
+  --bg-sunken: #0D1828;
+  --border: #24344F;
+  --border-strong: #3A4D6C;
+  --text: #E7EDF6;
+  --text-muted: #AAB7CA;
+  --text-faint: #97A5BA;
+
+  --accent: #7EA6F2;
+  --accent-hover: #A3C0F6;
+  --accent-contrast: #08111F;
+  --accent-soft: #182B4D;
+  --link: #8DB0F5;
+  --focus-ring: #8DB0F5;
+
+  --header-bg: #060D19;
+  --header-text: #E7EDF6;
+  --header-muted: #9AA9BF;
+
+  --tone-flow: #5CC8E2;      --tone-flow-soft: #0E2A35;
+  --tone-crypto: #B5A3F2;    --tone-crypto-soft: #231C3F;
+  --tone-threat: #F29393;    --tone-threat-soft: #3A1A1D;
+  --tone-control: #55D2C0;   --tone-control-soft: #0E2F2C;
+  --tone-risk: #F0C15A;      --tone-risk-soft: #34280C;
+  --tone-placeholder: #F5CD6E; --tone-placeholder-soft: #3A2C08;
+  --comp-1: #9DBBF7; --comp-1-bg: #16274B;
+  --comp-2: #5FD3C2; --comp-2-bg: #0E2F2C;
+  --comp-3: #BCA9F4; --comp-3-bg: #251D42;
+  --comp-4: #F2C463; --comp-4-bg: #36290C;
+  --comp-5: #F49C9C; --comp-5-bg: #3C1A1D;
+  --comp-6: #66CBE5; --comp-6-bg: #0D2A35;
+  --comp-7: #F297CB; --comp-7-bg: #3B1731;
+  --comp-8: #A6DA86; --comp-8-bg: #1B3010;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 4px 14px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
+}
+
+/* Dark theme: follow the system unless the viewer chose light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { /* auto mode only: an explicit theme always wins */
+    --bg: #0A1322;
+    --bg-elev: #111E33;
+    --bg-sunken: #0D1828;
+    --border: #24344F;
+    --border-strong: #3A4D6C;
+    --text: #E7EDF6;
+    --text-muted: #AAB7CA;
+    --text-faint: #97A5BA;
+
+    --accent: #7EA6F2;
+    --accent-hover: #A3C0F6;
+    --accent-contrast: #08111F;
+    --accent-soft: #182B4D;
+    --link: #8DB0F5;
+    --focus-ring: #8DB0F5;
+
+    --header-bg: #060D19;
+    --header-text: #E7EDF6;
+    --header-muted: #9AA9BF;
+
+    --tone-flow: #5CC8E2;      --tone-flow-soft: #0E2A35;
+    --tone-crypto: #B5A3F2;    --tone-crypto-soft: #231C3F;
+    --tone-threat: #F29393;    --tone-threat-soft: #3A1A1D;
+    --tone-control: #55D2C0;   --tone-control-soft: #0E2F2C;
+    --tone-risk: #F0C15A;      --tone-risk-soft: #34280C;
+    --tone-placeholder: #F5CD6E; --tone-placeholder-soft: #3A2C08;
+    --comp-1: #9DBBF7; --comp-1-bg: #16274B;
+    --comp-2: #5FD3C2; --comp-2-bg: #0E2F2C;
+    --comp-3: #BCA9F4; --comp-3-bg: #251D42;
+    --comp-4: #F2C463; --comp-4-bg: #36290C;
+    --comp-5: #F49C9C; --comp-5-bg: #3C1A1D;
+    --comp-6: #66CBE5; --comp-6-bg: #0D2A35;
+    --comp-7: #F297CB; --comp-7-bg: #3B1731;
+    --comp-8: #A6DA86; --comp-8-bg: #1B3010;
+
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 4px 14px rgba(0, 0, 0, 0.45);
+
+    color-scheme: dark;
+  }
+}
+
+/* Sepia: warm, low-glare reading theme (light) */
+:root[data-theme="sepia"] {
+  --bg: #F6F0E2;
+  --bg-elev: #FFFBF1;
+  --bg-sunken: #EEE5D0;
+  --border: #DCCDAE;
+  --border-strong: #B9A57F;
+  --text: #2A2016;
+  --text-muted: #59482F;
+  --text-faint: #66553B;
+
+  --accent: #8A4510;
+  --accent-hover: #6C350B;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: #F3E1C7;
+  --link: #8A4510;
+  --focus-ring: #8A4510;
+
+  --header-bg: #3A2915;
+  --header-text: #FBF3E3;
+  --header-muted: #DCC8A6;
+
+  color-scheme: light;
+}
+
+/* High contrast: black and white with a yellow accent (dark) */
+:root[data-theme="contrast"] {
+  --bg: #000000;
+  --bg-elev: #0B0B0B;
+  --bg-sunken: #050505;
+  --border: #8C8C8C;
+  --border-strong: #D0D0D0;
+  --text: #FFFFFF;
+  --text-muted: #E6E6E6;
+  --text-faint: #D6D6D6;
+
+  --accent: #FFD60A;
+  --accent-hover: #FFE45C;
+  --accent-contrast: #000000;
+  --accent-soft: #2B2400;
+  --link: #7FD7FF;
+  --focus-ring: #FFD60A;
+
+  --header-bg: #000000;
+  --header-text: #FFFFFF;
+  --header-muted: #E6E6E6;
+
+  --tone-flow: #7FDDF5;      --tone-flow-soft: #00232E;
+  --tone-crypto: #CDBEFF;    --tone-crypto-soft: #1C1236;
+  --tone-threat: #FF9E9E;    --tone-threat-soft: #330A0D;
+  --tone-control: #6FF0DB;   --tone-control-soft: #00291F;
+  --tone-risk: #FFD35C;      --tone-risk-soft: #2E2100;
+  --tone-placeholder: #FFD978; --tone-placeholder-soft: #2E2300;
+  --comp-1: #B5CDFF; --comp-1-bg: #0C1A38;
+  --comp-2: #7FF0DE; --comp-2-bg: #002620;
+  --comp-3: #D2C4FF; --comp-3-bg: #1A1033;
+  --comp-4: #FFD978; --comp-4-bg: #2B1F00;
+  --comp-5: #FFB0B0; --comp-5-bg: #330A0D;
+  --comp-6: #8FE3FA; --comp-6-bg: #00222D;
+  --comp-7: #FFB3DE; --comp-7-bg: #330D26;
+  --comp-8: #C1F0A3; --comp-8-bg: #102408;
+  --shadow-1: 0 0 0 1px #8C8C8C;
+  --shadow-2: 0 0 0 1px #D0D0D0;
+
+  color-scheme: dark;
+}
+
+/* Text colour (Display panel): applies on top of any theme. Light-family themes use the first set,
+   dark-family themes (dark, high contrast, auto on a dark system) the second. Every pair ≥ 4.5:1. */
+:root[data-text="strong"] { --text: #000000; --text-muted: #26303F; --text-faint: #334055; }
+:root[data-text="strong"]:is([data-theme="dark"], [data-theme="contrast"]) { --text: #FFFFFF; --text-muted: #DCE3EE; --text-faint: #CDD6E3; }
+@media (prefers-color-scheme: dark) { :root[data-text="strong"]:not([data-theme]) { --text: #FFFFFF; --text-muted: #DCE3EE; --text-faint: #CDD6E3; } }
+:root[data-text="ink"] { --text: #0F2A66; --text-muted: #33456E; --text-faint: #3E5079; }
+:root[data-text="ink"]:is([data-theme="dark"], [data-theme="contrast"]) { --text: #D3E2FF; --text-muted: #A9BEE3; --text-faint: #9FB4DA; }
+@media (prefers-color-scheme: dark) { :root[data-text="ink"]:not([data-theme]) { --text: #D3E2FF; --text-muted: #A9BEE3; --text-faint: #9FB4DA; } }
+:root[data-text="soft"] { --text: #36435A; --text-muted: #4E5B71; --text-faint: #535F76; }
+:root[data-text="soft"]:is([data-theme="dark"], [data-theme="contrast"]) { --text: #C3CDDB; --text-muted: #9AA7BA; --text-faint: #93A0B4; }
+@media (prefers-color-scheme: dark) { :root[data-text="soft"]:not([data-theme]) { --text: #C3CDDB; --text-muted: #9AA7BA; --text-faint: #93A0B4; } }
+
+/* Borders (Display panel): stronger outlines, or none (surfaces keep their own background) */
+:root[data-border="strong"] { --border: var(--border-strong); }
+:root[data-border="none"] { --border: transparent; }

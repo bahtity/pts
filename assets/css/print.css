@@ -1,0 +1,32 @@
+/* Print and "Save as PDF": content only, light colours, no navigation or controls. */
+@page { margin: 16mm 14mm; }
+/* Print ignores the viewer's display preferences (theme, text colour, borders, text size) */
+:root, :root[data-theme], :root[data-text], :root[data-border] {
+  --bg: #FFFFFF !important; --bg-elev: #FFFFFF !important; --bg-sunken: #F2F4F8 !important;
+  --text: #0B1B33 !important; --text-muted: #3A4658 !important; --text-faint: #46556B !important;
+  --border: #C9D2DF !important; --border-strong: #8A97AB !important;
+}
+html { font-size: 100% !important; }
+html, body { background: #FFFFFF !important; color: #0B1B33 !important; }
+.app-header, .app-footer .app-footer__qr, .skip-link, .breadcrumb, .no-print, .btn, .btn-row, .menu,
+.pane--aside, .pane-resizer, .split__aside, .toc, .question__feedback button, .dg-controls { display: none !important; }
+.app-main { padding: 0 !important; }
+.container { max-inline-size: none; padding: 0; }
+.split, .split--panes { display: block !important; }
+.pane, .pane__body { overflow: visible !important; block-size: auto !important; padding: 0 !important; }
+.card, .lib-sec, .capstone-sec { break-inside: avoid; box-shadow: none !important; border-color: #C9D2DF !important; }
+h1, h2, h3 { break-after: avoid; }
+a { color: inherit; text-decoration: none; }
+.capstone-field__input { display: none !important; }
+.capstone-field__print { display: block !important; white-space: pre-wrap; min-block-size: 3em; padding: 6px 8px; border: 1px solid #C9D2DF; border-radius: 4px; }
+.instructor-note { border: 1px dashed #8A97AB; }
+
+/* Print documents: one page for the cover and back page; each module and certificate starts a page */
+.print-toolbar { display: none !important; }
+.print-cover, .print-back, .print-cert { border: 0 !important; min-block-size: 245mm; align-content: center; break-after: page; }
+.print-back { break-before: page; break-after: auto; }
+.print-module { break-before: page; }
+.print-q { break-inside: avoid; }
+.dg, figure { break-inside: avoid; }
+.dg-steps-wrap > ol { display: block !important; }
+.topic, .topic-sec { break-inside: auto; }
