@@ -92,12 +92,17 @@
       return ref;
     },
 
-    /* Markup for the copyright line; a missing holder is shown as a marked placeholder */
-    copyrightHtml: function () {
+    /* Markup for the copyright line; a missing holder is shown as a marked placeholder. The phone follows the
+       name when consent to print it is recorded; { contact: false } leaves it out where the contact is listed anyway.
+       A left-to-right mark keeps the "+" in front of the number in right-to-left text, PowerPoint included. */
+    copyrightHtml: function (opts) {
       var h = PTC.identity.holder();
       var holderHtml = h.missing
         ? '<mark>' + PTC.escapeHtml(PTC.tt('identity.holderMissing')) + '</mark>'
         : PTC.escapeHtml(h.name);
+      var phone = opts && opts.contact === false ? null
+        : PTC.identity.printableContact().filter(function (c) { return c.kind === 'phone'; })[0];
+      if (phone && !h.missing) holderHtml += ' · <bdi dir="ltr">\u200E' + PTC.escapeHtml(phone.value) + '</bdi>';
       return PTC.t('identity.copyright', { year: identity().copyrightYear, holder: PTC.raw(holderHtml) });
     }
   };

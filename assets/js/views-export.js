@@ -276,7 +276,7 @@
     var contact = PTC.identity.printableContact();
     return el('section', { class: 'print-back' }, [
       logoNode('print-cover__logo'),
-      el('p', { html: PTC.identity.copyrightHtml() }),
+      el('p', { html: PTC.identity.copyrightHtml({ contact: false }) }),
       el('p', { text: PTC.identity.licence() }),
       contact.length ? el('p', null, contact.reduce(function (out, c, i) { if (i) out.push(' · '); out.push(el('bdi', { text: c.value })); return out; }, [])) : null,
       PTC.renderQr('print-cover__qr')
@@ -1251,7 +1251,7 @@
     heroSlide(pptx, [
       { text: PTC.tt('ui.export.thanks'), opts: { x: 2.6, y: 1.4, w: 8.8, h: 1.0, fontSize: 48, bold: true, color: 'FFFFFF' } },
       { text: PTC.identity.title(), opts: { x: 2.6, y: 2.5, w: 8.8, h: 1.2, fontSize: 26, bold: true, color: 'E7EDF6', fit: 'shrink' } },
-      { text: PTC.plain(PTC.identity.copyrightHtml()), opts: { x: 2.6, y: 3.8, w: 8.8, h: 0.5, fontSize: 18, color: 'C9D2DF' } },
+      { text: PTC.plain(PTC.identity.copyrightHtml({ contact: false })), opts: { x: 2.6, y: 3.8, w: 8.8, h: 0.5, fontSize: 18, color: 'C9D2DF' } },
       contact ? { text: contact, opts: { x: 2.6, y: 4.35, w: 8.8, h: 0.5, fontSize: 18, color: '5CC8E2', rtlMode: false, align: ALIGN } } : null
     ].filter(Boolean), qrData, det);
   }
@@ -1341,7 +1341,7 @@
     pptx.layout = 'LAYOUT_WIDE';
     RTL = PTC.dir !== 'ltr'; ALIGN = RTL ? 'right' : 'left'; LANG = RTL ? 'ar-SA' : 'en-US';
     pptx.rtlMode = RTL;
-    pptx.author = PTC.plain(PTC.identity.copyrightHtml());
+    pptx.author = PTC.plain(PTC.identity.copyrightHtml({ contact: false }));
     pptx.title = PTC.identity.title();
     pptx.theme = { headFontFace: FONT, bodyFontFace: FONT, lang: LANG };
     defineMaster(pptx, PTC.exportDetails());

@@ -6,879 +6,879 @@
       "type": "mcq",
       "bloom": "understand",
       "options": 4,
+      "answer": 1,
       "competency": "C1",
-      "level": "apply",
-      "answerHash": "a45c2a0c"
+      "level": "apply"
     },
     "q-d1-m1-02": {
       "module": "d1-m1",
       "type": "mcq",
       "bloom": "apply",
       "options": 4,
+      "answer": 4,
       "competency": "C1",
-      "level": "apply",
-      "answerHash": "0fdfea96"
+      "level": "apply"
     },
     "q-d1-m1-03": {
       "module": "d1-m1",
       "type": "tf",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C1",
-      "level": "understand",
-      "answerHash": "8063b2ff"
+      "level": "understand"
     },
     "q-d1-m2-01": {
       "module": "d1-m2",
       "type": "mcq",
       "bloom": "understand",
       "options": 4,
+      "answer": 3,
       "competency": "C1",
-      "level": "understand",
-      "answerHash": "b087dd6d"
+      "level": "understand"
     },
     "q-d1-m2-02": {
       "module": "d1-m2",
       "type": "mcq",
       "bloom": "analyze",
       "options": 4,
+      "answer": 2,
       "competency": "C1",
-      "level": "analyse",
-      "answerHash": "69a0335f"
+      "level": "analyse"
     },
     "q-d1-m2-03": {
       "module": "d1-m2",
       "type": "tf",
       "bloom": "remember",
+      "answer": 2,
       "competency": "C4",
-      "level": "apply",
-      "answerHash": "7b1d379c"
+      "level": "apply"
     },
     "q-d1-m3-01": {
       "module": "d1-m3",
       "type": "mcq",
       "bloom": "analyze",
       "options": 4,
+      "answer": 4,
       "competency": "C2",
-      "level": "apply",
-      "answerHash": "b837d911"
+      "level": "apply"
     },
     "q-d1-m3-02": {
       "module": "d1-m3",
       "type": "mcq",
       "bloom": "apply",
       "options": 4,
+      "answer": 1,
       "competency": "C2",
-      "level": "apply",
-      "answerHash": "df1f50bf"
+      "level": "apply"
     },
     "q-d1-m3-03": {
       "module": "d1-m3",
       "type": "tf",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C2",
-      "level": "understand",
-      "answerHash": "5eb6b87d"
+      "level": "understand"
     },
     "q-d1-m4-01": {
       "module": "d1-m4",
       "type": "mcq",
       "bloom": "understand",
       "options": 4,
+      "answer": 3,
       "competency": "C4",
-      "level": "understand",
-      "answerHash": "2f517f07"
+      "level": "understand"
     },
     "q-d1-m4-02": {
       "module": "d1-m4",
       "type": "mcq",
       "bloom": "analyze",
       "options": 4,
+      "answer": 2,
       "competency": "C3",
-      "level": "apply",
-      "answerHash": "c153557d"
+      "level": "apply"
     },
     "q-d1-m4-03": {
       "module": "d1-m4",
       "type": "tf",
       "bloom": "remember",
+      "answer": 1,
       "competency": "C1",
-      "level": "understand",
-      "answerHash": "41bbedbf"
+      "level": "understand"
     },
     "q-d2-m1-01": {
       "module": "d2-m1",
       "type": "mcq",
       "bloom": "apply",
       "options": 4,
+      "answer": 1,
       "competency": "C3",
-      "level": "analyse",
-      "answerHash": "afa3e785"
+      "level": "analyse"
     },
     "q-d2-m1-02": {
       "module": "d2-m1",
       "type": "mcq",
       "bloom": "evaluate",
       "options": 4,
+      "answer": 4,
       "competency": "C3",
-      "level": "apply",
-      "answerHash": "bc20e3e3"
+      "level": "apply"
     },
     "q-d2-m1-03": {
       "module": "d2-m1",
       "type": "tf",
       "bloom": "remember",
+      "answer": 1,
       "competency": "C3",
-      "level": "understand",
-      "answerHash": "e288ee77"
+      "level": "understand"
     },
     "q-d2-m2-01": {
       "module": "d2-m2",
       "type": "mcq",
       "bloom": "apply",
       "options": 4,
+      "answer": 3,
       "competency": "C3",
-      "level": "apply",
-      "answerHash": "68603338"
+      "level": "apply"
     },
     "q-d2-m2-02": {
       "module": "d2-m2",
       "type": "mcq",
       "bloom": "apply",
       "options": 4,
+      "answer": 2,
       "competency": "C4",
-      "level": "apply",
-      "answerHash": "11c14a66"
+      "level": "apply"
     },
     "q-d2-m2-03": {
       "module": "d2-m2",
       "type": "tf",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C3",
-      "level": "understand",
-      "answerHash": "9058b091"
+      "level": "understand"
     },
     "q-d2-m3-01": {
       "module": "d2-m3",
       "type": "mcq",
       "bloom": "evaluate",
       "options": 4,
+      "answer": 3,
       "competency": "C3",
-      "level": "analyse",
-      "answerHash": "eea3e3e1"
+      "level": "analyse"
     },
     "q-d2-m3-02": {
       "module": "d2-m3",
       "type": "mcq",
       "bloom": "apply",
       "options": 4,
+      "answer": 1,
       "competency": "C2",
-      "level": "apply",
-      "answerHash": "a641d266"
+      "level": "apply"
     },
     "q-d2-m3-03": {
       "module": "d2-m3",
       "type": "tf",
       "bloom": "understand",
+      "answer": 1,
       "competency": "C3",
-      "level": "understand",
-      "answerHash": "b9bed9c9"
+      "level": "understand"
     },
     "q-d2-m4-01": {
       "module": "d2-m4",
       "type": "mcq",
       "bloom": "understand",
       "options": 4,
+      "answer": 4,
       "competency": "C6",
-      "level": "apply",
-      "answerHash": "983b424b"
+      "level": "apply"
     },
     "q-d2-m4-02": {
       "module": "d2-m4",
       "type": "mcq",
       "bloom": "analyze",
       "options": 4,
+      "answer": 3,
       "competency": "C3",
-      "level": "analyse",
-      "answerHash": "09bf0c47"
+      "level": "analyse"
     },
     "q-d2-m4-03": {
       "module": "d2-m4",
       "type": "tf",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C6",
-      "level": "understand",
-      "answerHash": "f7420677"
+      "level": "understand"
     },
     "q-d3-m1-01": {
       "module": "d3-m1",
       "type": "mcq",
       "bloom": "apply",
       "options": 4,
+      "answer": 1,
       "competency": "C4",
-      "level": "apply",
-      "answerHash": "8a6a1612"
+      "level": "apply"
     },
     "q-d3-m1-02": {
       "module": "d3-m1",
       "type": "mcq",
       "bloom": "apply",
       "options": 4,
+      "answer": 2,
       "competency": "C4",
-      "level": "apply",
-      "answerHash": "51cb5c7a"
+      "level": "apply"
     },
     "q-d3-m1-03": {
       "module": "d3-m1",
       "type": "tf",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C4",
-      "level": "understand",
-      "answerHash": "b0629045"
+      "level": "understand"
     },
     "q-d3-m2-01": {
       "module": "d3-m2",
       "type": "mcq",
       "bloom": "understand",
       "options": 4,
+      "answer": 4,
       "competency": "C5",
-      "level": "understand",
-      "answerHash": "46348712"
+      "level": "understand"
     },
     "q-d3-m2-02": {
       "module": "d3-m2",
       "type": "mcq",
       "bloom": "apply",
       "options": 4,
+      "answer": 2,
       "competency": "C5",
-      "level": "apply",
-      "answerHash": "d5b0bea9"
+      "level": "apply"
     },
     "q-d3-m2-03": {
       "module": "d3-m2",
       "type": "tf",
       "bloom": "understand",
+      "answer": 1,
       "competency": "C5",
-      "level": "understand",
-      "answerHash": "7619894b"
+      "level": "understand"
     },
     "q-d3-m3-01": {
       "module": "d3-m3",
       "type": "mcq",
       "bloom": "understand",
       "options": 4,
+      "answer": 3,
       "competency": "C5",
-      "level": "understand",
-      "answerHash": "485e187a"
+      "level": "understand"
     },
     "q-d3-m3-02": {
       "module": "d3-m3",
       "type": "mcq",
       "bloom": "apply",
       "options": 4,
+      "answer": 1,
       "competency": "C5",
-      "level": "apply",
-      "answerHash": "b6e1ddbd"
+      "level": "apply"
     },
     "q-d3-m3-03": {
       "module": "d3-m3",
       "type": "tf",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C5",
-      "level": "understand",
-      "answerHash": "22659e47"
+      "level": "understand"
     },
     "q-d3-m4-01": {
       "module": "d3-m4",
       "type": "mcq",
       "bloom": "understand",
       "options": 4,
+      "answer": 2,
       "competency": "C4",
-      "level": "apply",
-      "answerHash": "09a5ed1e"
+      "level": "apply"
     },
     "q-d3-m4-02": {
       "module": "d3-m4",
       "type": "mcq",
       "bloom": "evaluate",
       "options": 4,
+      "answer": 4,
       "competency": "C5",
-      "level": "analyse",
-      "answerHash": "49bf1795"
+      "level": "analyse"
     },
     "q-d3-m4-03": {
       "module": "d3-m4",
       "type": "tf",
       "bloom": "understand",
+      "answer": 1,
       "competency": "C4",
-      "level": "understand",
-      "answerHash": "d83b4d99"
+      "level": "understand"
     },
     "q-d4-m1-01": {
       "module": "d4-m1",
       "type": "mcq",
       "bloom": "analyze",
       "options": 4,
+      "answer": 1,
       "competency": "C6",
-      "level": "analyse",
-      "answerHash": "e175075b"
+      "level": "analyse"
     },
     "q-d4-m1-02": {
       "module": "d4-m1",
       "type": "mcq",
       "bloom": "apply",
       "options": 4,
+      "answer": 3,
       "competency": "C6",
-      "level": "apply",
-      "answerHash": "1913bf60"
+      "level": "apply"
     },
     "q-d4-m1-03": {
       "module": "d4-m1",
       "type": "tf",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C6",
-      "level": "understand",
-      "answerHash": "ab8ffbb0"
+      "level": "understand"
     },
     "q-d4-m2-01": {
       "module": "d4-m2",
       "type": "mcq",
       "bloom": "apply",
       "options": 4,
+      "answer": 4,
       "competency": "C6",
-      "level": "apply",
-      "answerHash": "65efa29f"
+      "level": "apply"
     },
     "q-d4-m2-02": {
       "module": "d4-m2",
       "type": "mcq",
       "bloom": "remember",
       "options": 4,
+      "answer": 2,
       "competency": "C6",
-      "level": "apply",
-      "answerHash": "ce735e70"
+      "level": "apply"
     },
     "q-d4-m2-03": {
       "module": "d4-m2",
       "type": "tf",
       "bloom": "understand",
+      "answer": 1,
       "competency": "C6",
-      "level": "understand",
-      "answerHash": "3df72546"
+      "level": "understand"
     },
     "q-d4-m3-01": {
       "module": "d4-m3",
       "type": "mcq",
       "bloom": "analyze",
       "options": 4,
+      "answer": 3,
       "competency": "C3",
-      "level": "analyse",
-      "answerHash": "5b784d7f"
+      "level": "analyse"
     },
     "q-d4-m3-02": {
       "module": "d4-m3",
       "type": "mcq",
       "bloom": "understand",
       "options": 4,
+      "answer": 1,
       "competency": "C8",
-      "level": "understand",
-      "answerHash": "ecf4883c"
+      "level": "understand"
     },
     "q-d4-m3-03": {
       "module": "d4-m3",
       "type": "tf",
       "bloom": "evaluate",
+      "answer": 2,
       "competency": "C8",
-      "level": "understand",
-      "answerHash": "915d592a"
+      "level": "understand"
     },
     "q-d4-m4-01": {
       "module": "d4-m4",
       "type": "mcq",
       "bloom": "remember",
       "options": 4,
+      "answer": 2,
       "competency": "C7",
-      "level": "apply",
-      "answerHash": "d592d5cf"
+      "level": "apply"
     },
     "q-d4-m4-02": {
       "module": "d4-m4",
       "type": "mcq",
       "bloom": "remember",
       "options": 4,
+      "answer": 4,
       "competency": "C7",
-      "level": "analyse",
-      "answerHash": "9579ab58"
+      "level": "analyse"
     },
     "q-d4-m4-03": {
       "module": "d4-m4",
       "type": "tf",
       "bloom": "understand",
+      "answer": 1,
       "competency": "C7",
-      "level": "understand",
-      "answerHash": "7711ad5c"
+      "level": "understand"
     },
     "q-d5-m1-01": {
       "module": "d5-m1",
       "type": "mcq",
       "bloom": "apply",
       "options": 4,
+      "answer": 3,
       "competency": "C8",
-      "level": "apply",
-      "answerHash": "a45117de"
+      "level": "apply"
     },
     "q-d5-m1-02": {
       "module": "d5-m1",
       "type": "mcq",
       "bloom": "remember",
       "options": 4,
+      "answer": 2,
       "competency": "C8",
-      "level": "understand",
-      "answerHash": "0fd4d868"
+      "level": "understand"
     },
     "q-d5-m1-03": {
       "module": "d5-m1",
       "type": "tf",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C8",
-      "level": "understand",
-      "answerHash": "fe57d42b"
+      "level": "understand"
     },
     "q-d5-m2-01": {
       "module": "d5-m2",
       "type": "mcq",
       "bloom": "analyze",
       "options": 4,
+      "answer": 4,
       "competency": "C3",
-      "level": "analyse",
-      "answerHash": "e0472e2c"
+      "level": "analyse"
     },
     "q-d5-m2-02": {
       "module": "d5-m2",
       "type": "mcq",
       "bloom": "evaluate",
       "options": 4,
+      "answer": 1,
       "competency": "C8",
-      "level": "analyse",
-      "answerHash": "b95fb67e"
+      "level": "analyse"
     },
     "q-d5-m2-03": {
       "module": "d5-m2",
       "type": "tf",
       "bloom": "remember",
+      "answer": 1,
       "competency": "C8",
-      "level": "understand",
-      "answerHash": "ca6254e1"
+      "level": "understand"
     },
     "q-pre-01": {
       "module": "d1-m1",
       "type": "mcq",
       "bloom": "remember",
+      "answer": 4,
       "competency": "C1",
       "level": "understand",
       "options": 4,
-      "pair": "q-final-01",
-      "answerHash": "4860c50c"
+      "pair": "q-final-01"
     },
     "q-pre-02": {
       "module": "d1-m3",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C2",
       "level": "understand",
       "options": 4,
-      "pair": "q-final-03",
-      "answerHash": "9dffac4b"
+      "pair": "q-final-03"
     },
     "q-pre-03": {
       "module": "d1-m4",
       "type": "tf",
       "bloom": "remember",
+      "answer": 1,
       "competency": "C1",
       "level": "understand",
-      "pair": "q-final-05",
-      "answerHash": "327bebc1"
+      "pair": "q-final-05"
     },
     "q-pre-04": {
       "module": "d2-m1",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 1,
       "competency": "C3",
       "level": "apply",
       "options": 4,
-      "pair": "q-final-07",
-      "answerHash": "955c0044"
+      "pair": "q-final-07"
     },
     "q-pre-05": {
       "module": "d2-m2",
       "type": "mcq",
       "bloom": "apply",
+      "answer": 3,
       "competency": "C3",
       "level": "apply",
       "options": 4,
-      "pair": "q-final-09",
-      "answerHash": "1ac4a065"
+      "pair": "q-final-09"
     },
     "q-pre-06": {
       "module": "d2-m4",
       "type": "tf",
       "bloom": "remember",
+      "answer": 1,
       "competency": "C6",
       "level": "understand",
-      "pair": "q-final-11",
-      "answerHash": "f4dd2a4a"
+      "pair": "q-final-11"
     },
     "q-pre-07": {
       "module": "d3-m1",
       "type": "mcq",
       "bloom": "remember",
+      "answer": 4,
       "competency": "C4",
       "level": "understand",
       "options": 4,
-      "pair": "q-final-13",
-      "answerHash": "035a29ce"
+      "pair": "q-final-13"
     },
     "q-pre-08": {
       "module": "d3-m2",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 3,
       "competency": "C5",
       "level": "understand",
       "options": 4,
-      "pair": "q-final-15",
-      "answerHash": "9ab6cd26"
+      "pair": "q-final-15"
     },
     "q-pre-09": {
       "module": "d3-m3",
       "type": "tf",
       "bloom": "remember",
+      "answer": 2,
       "competency": "C5",
       "level": "understand",
-      "pair": "q-final-17",
-      "answerHash": "3d1f9aee"
+      "pair": "q-final-17"
     },
     "q-pre-10": {
       "module": "d4-m1",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C6",
       "level": "understand",
       "options": 4,
-      "pair": "q-final-19",
-      "answerHash": "adc9f2a4"
+      "pair": "q-final-19"
     },
     "q-pre-11": {
       "module": "d4-m3",
       "type": "mcq",
       "bloom": "analyze",
+      "answer": 1,
       "competency": "C3",
       "level": "analyse",
       "options": 4,
-      "pair": "q-final-21",
-      "answerHash": "1d4db97a"
+      "pair": "q-final-21"
     },
     "q-pre-12": {
       "module": "d4-m4",
       "type": "mcq",
       "bloom": "remember",
+      "answer": 4,
       "competency": "C7",
       "level": "understand",
       "options": 4,
-      "pair": "q-final-23",
-      "answerHash": "3eaf8d90"
+      "pair": "q-final-23"
     },
     "q-pre-13": {
       "module": "d5-m1",
       "type": "mcq",
       "bloom": "apply",
+      "answer": 2,
       "competency": "C8",
       "level": "apply",
       "options": 4,
-      "pair": "q-final-25",
-      "answerHash": "c346fd2d"
+      "pair": "q-final-25"
     },
     "q-pre-14": {
       "module": "d5-m1",
       "type": "mcq",
       "bloom": "remember",
+      "answer": 1,
       "competency": "C8",
       "level": "understand",
       "options": 4,
-      "pair": "q-final-27",
-      "answerHash": "5d66e3f1"
+      "pair": "q-final-27"
     },
     "q-pre-15": {
       "module": "d5-m2",
       "type": "mcq",
       "bloom": "remember",
+      "answer": 3,
       "competency": "C3",
       "level": "analyse",
       "options": 4,
-      "pair": "q-final-29",
-      "answerHash": "c7eaa2e8"
+      "pair": "q-final-29"
     },
     "q-final-01": {
       "module": "d1-m1",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C1",
       "level": "understand",
-      "options": 4,
-      "answerHash": "c15176cd"
+      "options": 4
     },
     "q-final-02": {
       "module": "d1-m2",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 4,
       "competency": "C1",
       "level": "understand",
-      "options": 4,
-      "answerHash": "29d5329e"
+      "options": 4
     },
     "q-final-03": {
       "module": "d1-m3",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 3,
       "competency": "C2",
       "level": "understand",
-      "options": 4,
-      "answerHash": "9958f974"
+      "options": 4
     },
     "q-final-04": {
       "module": "d1-m3",
       "type": "tf",
       "bloom": "remember",
+      "answer": 1,
       "competency": "C2",
-      "level": "understand",
-      "answerHash": "ebdc92a3"
+      "level": "understand"
     },
     "q-final-05": {
       "module": "d1-m4",
       "type": "scenario",
       "bloom": "analyze",
+      "answer": 1,
       "competency": "C1",
       "level": "apply",
-      "options": 4,
-      "answerHash": "6aee5ea8"
+      "options": 4
     },
     "q-final-06": {
       "module": "d1-m4",
       "type": "mcq",
       "bloom": "remember",
+      "answer": 4,
       "competency": "C4",
       "level": "understand",
-      "options": 4,
-      "answerHash": "5e71624a"
+      "options": 4
     },
     "q-final-07": {
       "module": "d2-m1",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C3",
       "level": "apply",
-      "options": 4,
-      "answerHash": "c6f51e1b"
+      "options": 4
     },
     "q-final-08": {
       "module": "d2-m1",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 1,
       "competency": "C3",
       "level": "understand",
-      "options": 4,
-      "answerHash": "3878e817"
+      "options": 4
     },
     "q-final-09": {
       "module": "d2-m2",
       "type": "scenario",
       "bloom": "apply",
+      "answer": 3,
       "competency": "C3",
       "level": "apply",
-      "options": 4,
-      "answerHash": "97101be2"
+      "options": 4
     },
     "q-final-10": {
       "module": "d2-m3",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 4,
       "competency": "C3",
       "level": "understand",
-      "options": 4,
-      "answerHash": "6fe868b1"
+      "options": 4
     },
     "q-final-11": {
       "module": "d2-m4",
       "type": "tf",
       "bloom": "remember",
+      "answer": 2,
       "competency": "C6",
-      "level": "understand",
-      "answerHash": "0364a694"
+      "level": "understand"
     },
     "q-final-12": {
       "module": "d2-m4",
       "type": "mcq",
       "bloom": "apply",
+      "answer": 1,
       "competency": "C6",
       "level": "apply",
-      "options": 4,
-      "answerHash": "95e0e2e4"
+      "options": 4
     },
     "q-final-13": {
       "module": "d3-m1",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 3,
       "competency": "C4",
       "level": "apply",
-      "options": 4,
-      "answerHash": "1b498305"
+      "options": 4
     },
     "q-final-14": {
       "module": "d3-m1",
       "type": "mcq",
       "bloom": "apply",
+      "answer": 2,
       "competency": "C4",
       "level": "apply",
-      "options": 4,
-      "answerHash": "9e848eeb"
+      "options": 4
     },
     "q-final-15": {
       "module": "d3-m2",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 4,
       "competency": "C5",
       "level": "understand",
-      "options": 4,
-      "answerHash": "b387339a"
+      "options": 4
     },
     "q-final-16": {
       "module": "d3-m3",
       "type": "scenario",
       "bloom": "evaluate",
+      "answer": 1,
       "competency": "C5",
       "level": "apply",
-      "options": 4,
-      "answerHash": "40036678"
+      "options": 4
     },
     "q-final-17": {
       "module": "d3-m3",
       "type": "tf",
       "bloom": "understand",
+      "answer": 1,
       "competency": "C5",
-      "level": "understand",
-      "answerHash": "c36c0373"
+      "level": "understand"
     },
     "q-final-18": {
       "module": "d3-m4",
       "type": "mcq",
       "bloom": "apply",
+      "answer": 3,
       "competency": "C5",
       "level": "apply",
-      "options": 4,
-      "answerHash": "47a710ec"
+      "options": 4
     },
     "q-final-19": {
       "module": "d4-m1",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C6",
       "level": "apply",
-      "options": 4,
-      "answerHash": "da234d3c"
+      "options": 4
     },
     "q-final-20": {
       "module": "d4-m2",
       "type": "tf",
       "bloom": "understand",
+      "answer": 1,
       "competency": "C6",
-      "level": "understand",
-      "answerHash": "fb704531"
+      "level": "understand"
     },
     "q-final-21": {
       "module": "d4-m3",
       "type": "scenario",
       "bloom": "analyze",
+      "answer": 4,
       "competency": "C3",
       "level": "analyse",
-      "options": 4,
-      "answerHash": "6cf40f2d"
+      "options": 4
     },
     "q-final-22": {
       "module": "d4-m3",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 1,
       "competency": "C8",
       "level": "understand",
-      "options": 4,
-      "answerHash": "0e5519c3"
+      "options": 4
     },
     "q-final-23": {
       "module": "d4-m4",
       "type": "mcq",
       "bloom": "understand",
+      "answer": 3,
       "competency": "C7",
       "level": "understand",
-      "options": 4,
-      "answerHash": "8cec7fee"
+      "options": 4
     },
     "q-final-24": {
       "module": "d4-m4",
       "type": "tf",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C7",
-      "level": "understand",
-      "answerHash": "4bd353e4"
+      "level": "understand"
     },
     "q-final-25": {
       "module": "d5-m1",
       "type": "scenario",
       "bloom": "apply",
+      "answer": 2,
       "competency": "C8",
       "level": "apply",
-      "options": 4,
-      "answerHash": "bcd18227"
+      "options": 4
     },
     "q-final-26": {
       "module": "d5-m1",
       "type": "mcq",
       "bloom": "remember",
+      "answer": 4,
       "competency": "C8",
       "level": "understand",
-      "options": 4,
-      "answerHash": "dcb8eed0"
+      "options": 4
     },
     "q-final-27": {
       "module": "d5-m1",
       "type": "mcq",
       "bloom": "remember",
+      "answer": 1,
       "competency": "C8",
       "level": "understand",
-      "options": 4,
-      "answerHash": "5e5059b4"
+      "options": 4
     },
     "q-final-28": {
       "module": "d5-m1",
       "type": "tf",
       "bloom": "understand",
+      "answer": 2,
       "competency": "C8",
-      "level": "understand",
-      "answerHash": "cf2ee720"
+      "level": "understand"
     },
     "q-final-29": {
       "module": "d5-m2",
       "type": "mcq",
       "bloom": "analyze",
+      "answer": 3,
       "competency": "C3",
       "level": "analyse",
-      "options": 4,
-      "answerHash": "3cb2aad0"
+      "options": 4
     },
     "q-final-30": {
       "module": "d5-m2",
       "type": "scenario",
       "bloom": "evaluate",
+      "answer": 2,
       "competency": "C8",
       "level": "apply",
-      "options": 4,
-      "answerHash": "0f9e75e5"
+      "options": 4
     }
   }
 }
