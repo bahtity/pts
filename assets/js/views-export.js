@@ -509,8 +509,10 @@
 
   function plain(key, vars) { return PTC.plain(PTC.t(key, vars)); }
 
+  /* Text direction of the deck, set from the active language when a deck is built */
+  var RTL = true, ALIGN = 'right', LANG = 'ar-SA';
   function T(text, opts) {
-    var o = { fontFace: FONT, rtlMode: true, align: 'right', lang: 'ar-SA', color: NAVY, valign: 'top' };
+    var o = { fontFace: FONT, rtlMode: RTL, align: ALIGN, lang: LANG, color: NAVY, valign: 'top' };
     Object.keys(opts || {}).forEach(function (k) { o[k] = opts[k]; });
     return [text, o];
   }
@@ -591,8 +593,8 @@
     var slot = (W - 0.4 - left) / keys.length;
     keys.forEach(function (k, i) {
       var right = W - 0.4 - i * slot; // RTL: first item at the right edge
-      out.push({ image: { data: iconTile(DETAIL_ICON[k][0], DETAIL_ICON[k][1], 24), x: right - 0.3, y: y + 0.04, w: 0.26, h: 0.26 } });
-      out.push({ text: { text: d[k], options: { x: right - slot + 0.1, y: y, w: slot - 0.5, h: 0.34, fontFace: FONT, fontSize: 12, color: dark ? 'E7EDF6' : C.ink, align: 'right', rtlMode: true, lang: 'ar-SA', valign: 'middle', fit: 'shrink' } } });
+      out.push({ image: { data: iconTile(DETAIL_ICON[k][0], DETAIL_ICON[k][1], 24), x: fx(right - 0.3, 0.26, left, W - 0.4 - left), y: y + 0.04, w: 0.26, h: 0.26 } });
+      out.push({ text: { text: d[k], options: { x: fx(right - slot + 0.1, slot - 0.5, left, W - 0.4 - left), y: y, w: slot - 0.5, h: 0.34, fontFace: FONT, fontSize: 12, color: dark ? 'E7EDF6' : C.ink, align: ALIGN, rtlMode: RTL, lang: LANG, valign: 'middle', fit: 'shrink' } } });
     });
     return out;
   }
@@ -607,11 +609,11 @@
     var objects = [
       { rect: { x: 0, y: 0, w: W, h: 0.62, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 } } }
     ].concat(strip(0.62, 0.05)).concat([
-      { text: { text: d.title || PTC.identity.titleParts().main, options: { x: LM, y: 0.1, w: (logoData('mark') ? 11.95 : 12.5) - (LM - 0.4), h: 0.44, fontFace: FONT, fontSize: 16, bold: true, color: C.blue, align: 'right', rtlMode: true, lang: 'ar-SA', valign: 'middle' } } },
+      { text: { text: d.title || PTC.identity.titleParts().main, options: { x: LM, y: 0.1, w: (logoData('mark') ? 11.95 : 12.5) - (LM - 0.4), h: 0.44, fontFace: FONT, fontSize: 16, bold: true, color: C.blue, align: ALIGN, rtlMode: RTL, lang: LANG, valign: 'middle' } } },
       { rect: { x: 0, y: 6.72, w: W, h: 0.78, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 } } },
       { line: { x: LM, y: 6.72, w: W - 0.4 - LM, h: 0, line: { color: C.line, width: 1 } } }
     ]).concat(detailObjects(d, 6.8, false, LM)).concat([
-      { text: { text: PTC.plain(PTC.identity.copyrightHtml()), options: { x: 3.55, y: 7.15, w: 9.38, h: 0.28, fontFace: FONT, fontSize: 10, color: MUTED, align: 'right', rtlMode: true, lang: 'ar-SA' } } },
+      { text: { text: PTC.plain(PTC.identity.copyrightHtml()), options: { x: 3.55, y: 7.15, w: 9.38, h: 0.28, fontFace: FONT, fontSize: 10, color: MUTED, align: 'right', rtlMode: RTL, lang: LANG } } },
       { text: { text: PTC.identity.get().courseId, options: { x: 1.4, y: 7.15, w: 2.0, h: 0.28, fontFace: FONT, fontSize: 10, color: MUTED, align: 'left' } } }
     ]);
     if (logoData('mark')) objects.push({ image: { data: logoData('mark'), x: W - 0.92, y: 0.1, w: 0.44, h: 0.44 } });
@@ -635,11 +637,15 @@
 
   /* PowerPoint tables run left to right and PptxGenJS does not flag cells rtl: reverse each row (first
      column on the right) and mark every cell right-to-left so mixed Arabic/Latin text orders correctly. */
+  /* Column widths are listed right to left, to match rtlRows */
+  /* Shapes placed from the right edge: mirror x within [L, L + span] in a left-to-right deck */
+  function fx(x, w, L, span) { return RTL ? x : L + L + span - x - w; }
+  function cols(widths) { return RTL ? widths : widths.slice().reverse(); }
   function rtlRows(rows) {
     return rows.map(function (r) {
-      return r.slice().reverse().map(function (c) {
+      return (RTL ? r.slice().reverse() : r.slice()).map(function (c) {
         var o = {}; Object.keys(c.options || {}).forEach(function (k) { o[k] = c.options[k]; });
-        o.rtlMode = true;
+        o.rtlMode = RTL;
         return { text: c.text, options: o };
       });
     });
@@ -680,16 +686,16 @@
     var para = Math.round(Math.max(fs * 0.5, Math.min(fs * 1.2, spare / Math.max(1, items.length))));
     var runs = [];
     items.forEach(function (t) {
-      var base = { bullet: { indent: Math.round(fs * 0.9) }, rtlMode: true, align: 'right' };
+      var base = { bullet: { indent: Math.round(fs * 0.9) }, rtlMode: RTL, align: ALIGN };
       var cut = t.indexOf(':');
       if (cut > 0 && cut < 48 && cut < t.length - 2) {
         runs.push({ text: t.slice(0, cut + 1) + ' ', options: Object.assign({ bold: true, color: C.blue }, base) });
-        runs.push({ text: t.slice(cut + 1).trim(), options: { breakLine: true, align: 'right', rtlMode: true } }); // same align = same paragraph
+        runs.push({ text: t.slice(cut + 1).trim(), options: { breakLine: true, align: ALIGN, rtlMode: RTL } }); // same align = same paragraph
       } else {
         runs.push({ text: t, options: Object.assign({ breakLine: true }, base) });
       }
     });
-    slide.addText(runs, { x: box.x, y: box.y, w: box.w, h: box.h, fontFace: FONT, fontSize: fs, color: C.ink, align: 'right', rtlMode: true, lang: 'ar-SA', valign: 'middle', paraSpaceAfter: para, fit: 'shrink' });
+    slide.addText(runs, { x: box.x, y: box.y, w: box.w, h: box.h, fontFace: FONT, fontSize: fs, color: C.ink, align: ALIGN, rtlMode: RTL, lang: LANG, valign: 'middle', paraSpaceAfter: para, fit: 'shrink' });
   }
 
   /* Explanation under the title (slides.<…>.lead): a short paragraph at the top of the card with an accent bar;
@@ -698,8 +704,8 @@
     if (!PTC.has(sk + '.lead')) return null;
     var lead = plain(sk + '.lead');
     var lh = lead.length > 150 ? 1.15 : lead.length > 95 ? 0.95 : 0.7;
-    slide.addShape('rect', { x: CARD.x + CARD.w - 0.32, y: CARD.y + 0.28, w: 0.06, h: lh - 0.06, fill: { color: C.purple }, line: { color: C.purple, width: 0 } });
-    slide.addText.apply(slide, T(lead, { x: CARD.x + 0.35, y: CARD.y + 0.25, w: CARD.w - 0.8, h: lh, fontSize: 18, color: '3A4658', valign: 'middle', fit: 'shrink' }));
+    slide.addShape('rect', { x: fx(CARD.x + CARD.w - 0.32, 0.06, CARD.x, CARD.w), y: CARD.y + 0.28, w: 0.06, h: lh - 0.06, fill: { color: C.purple }, line: { color: C.purple, width: 0 } });
+    slide.addText.apply(slide, T(lead, { x: fx(CARD.x + 0.35, CARD.w - 0.8, CARD.x, CARD.w), y: CARD.y + 0.25, w: CARD.w - 0.8, h: lh, fontSize: 18, color: '3A4658', valign: 'middle', fit: 'shrink' }));
     slide.addShape('line', { x: CARD.x + 0.35, y: CARD.y + 0.4 + lh, w: CARD.w - 0.7, h: 0, line: { color: C.line, width: 1 } });
     return { x: CARD.x + 0.35, y: CARD.y + 0.5 + lh, w: CARD.w - 0.7, h: CARD.h - 0.7 - lh };
   }
@@ -788,7 +794,7 @@
       var total = hs.reduce(function (a, b) { return a + b; }, 0);
       var slack = lay.pages.length === 1 ? Math.max(0, (inner.h * 0.9 - total) / hs.length) : 0;
       var rh = hs.map(function (h) { return Math.min(h + slack, 0.95); });
-      slide.addTable(rtlRows(pageRows), { x: inner.x, y: inner.y, w: inner.w, rowH: rh, fontFace: FONT, fontSize: lay.fs, color: C.ink, align: 'right', valign: 'middle', rtlMode: true, border: { type: 'solid', pt: 0.5, color: C.line }, autoPage: false });
+      slide.addTable(rtlRows(pageRows), { x: inner.x, y: inner.y, w: inner.w, rowH: rh, fontFace: FONT, fontSize: lay.fs, color: C.ink, align: ALIGN, valign: 'middle', rtlMode: RTL, border: { type: 'solid', pt: 0.5, color: C.line }, autoPage: false });
       if (page < pageCount - 1) hasCaption = false; // the caption closes the last page
     } else if (g && g.type === 'heatmap') {
       addBullets(slide, (g.points || []).map(function (p) { return plain('diagrams.' + id + '.p.' + p.id) + ' — ' + p.l + ' × ' + p.i + ' = ' + (p.l * p.i); }), inner);
@@ -817,11 +823,11 @@
     var orh = Math.min(1.4, (CARD.h - 0.5) / rows.length);
     var oy = CARD.y + Math.max(0.25, (CARD.h - orh * rows.length) / 2);
     var tx = CARD.x + 0.25, tw = CARD.w - 0.5, numW = 0.75;
-    slide.addTable(rtlRows(rows), { x: tx, y: oy, w: tw, colW: [1.9, CARD.w - 3.15, numW], rowH: orh, fontFace: FONT, fontSize: orh >= 1.2 ? 26 : orh >= 0.95 ? 24 : orh >= 0.75 ? 22 : 20, color: C.ink, align: 'right', rtlMode: true, border: { type: 'solid', pt: 0.75, color: C.line }, autoPage: false });
+    slide.addTable(rtlRows(rows), { x: tx, y: oy, w: tw, colW: cols([1.9, CARD.w - 3.15, numW]), rowH: orh, fontFace: FONT, fontSize: orh >= 1.2 ? 26 : orh >= 0.95 ? 24 : orh >= 0.75 ? 22 : 20, color: C.ink, align: ALIGN, rtlMode: RTL, border: { type: 'solid', pt: 0.75, color: C.line }, autoPage: false });
     /* Objective numbers: white on a pink circle, centred in the (rightmost) number column */
     var d = Math.min(0.56, orh * 0.62);
     m.objectives.forEach(function (o, i) {
-      slide.addText(String(o.n), { shape: 'ellipse', x: tx + tw - numW + (numW - d) / 2, y: oy + i * orh + (orh - d) / 2, w: d, h: d,
+      slide.addText(String(o.n), { shape: 'ellipse', x: fx(tx + tw - numW + (numW - d) / 2, d, tx, tw), y: oy + i * orh + (orh - d) / 2, w: d, h: d,
         fill: { color: 'E0457B' }, line: { color: 'FFFFFF', width: 1.5 }, fontFace: FONT, fontSize: Math.round(d * 36), bold: true,
         color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 });
     });
@@ -839,7 +845,10 @@
     });
     var arh = Math.min(1.3, (CARD.h - 0.5) / rows.length);
     var ay = CARD.y + Math.max(0.25, (CARD.h - arh * rows.length) / 2);
-    slide.addTable(rtlRows(rows), { x: CARD.x + 0.25, y: ay, w: CARD.w - 0.5, colW: [CARD.w - 5.0, 2.6, 1.9], rowH: arh, fontFace: FONT, fontSize: arh >= 1.1 ? 26 : arh >= 0.9 ? 24 : arh >= 0.7 ? 22 : 20, color: C.ink, align: 'right', rtlMode: true, border: { type: 'solid', pt: 0.75, color: C.line }, autoPage: false });
+    /* Largest size at which the longest activity fits its row (English titles run longer than the Arabic) */
+    var afs = arh >= 1.1 ? 26 : arh >= 0.9 ? 24 : arh >= 0.7 ? 22 : 20;
+    while (afs > 14 && rows.some(function (r) { return bulletLines([r[2].text], CARD.w - 5.3, afs) * afs * 1.3 / 72 + 0.12 > arh; })) afs -= 2;
+    slide.addTable(rtlRows(rows), { x: CARD.x + 0.25, y: ay, w: CARD.w - 0.5, colW: cols([CARD.w - 5.0, 2.6, 1.9]), rowH: arh, fontFace: FONT, fontSize: afs, color: C.ink, align: ALIGN, rtlMode: RTL, border: { type: 'solid', pt: 0.75, color: C.line }, autoPage: false });
   }
 
   /* Knowledge check: one slide per question — the question in large type, options as lettered tiles in a
@@ -865,14 +874,14 @@
       var tw = (gw - gap * (cols - 1)) / cols, th = Math.min(1.3, (gh - gap * (rowsN - 1)) / rowsN);
       for (var i = 1; i <= count; i++) {
         var col = (i - 1) % cols, row = Math.floor((i - 1) / cols);
-        var x = gx + gw - (col + 1) * tw - col * gap; // RTL: first tile on the right
+        var x = fx(gx + gw - (col + 1) * tw - col * gap, tw, gx, gw); // first tile at the inline start
         var y = gy + row * (th + gap);
         var tone = OPTION_TONES[(i - 1) % OPTION_TONES.length];
         slide.addShape(pptx.ShapeType.roundRect, { x: x, y: y, w: tw, h: th, fill: { color: 'F6F8FB' }, line: { color: C.line, width: 1 }, rectRadius: 0.1 });
-        slide.addShape(pptx.ShapeType.ellipse, { x: x + tw - 0.75, y: y + (th - 0.55) / 2, w: 0.55, h: 0.55, fill: { color: tone }, line: { color: tone, width: 0 } });
-        slide.addText(OPTION_LETTERS[i - 1] || String(i), { x: x + tw - 0.75, y: y + (th - 0.55) / 2, w: 0.55, h: 0.55, fontFace: FONT, fontSize: 18, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle' });
+        slide.addShape(pptx.ShapeType.ellipse, { x: fx(x + tw - 0.75, 0.55, x, tw), y: y + (th - 0.55) / 2, w: 0.55, h: 0.55, fill: { color: tone }, line: { color: tone, width: 0 } });
+        slide.addText(OPTION_LETTERS[i - 1] || String(i), { x: fx(x + tw - 0.75, 0.55, x, tw), y: y + (th - 0.55) / 2, w: 0.55, h: 0.55, fontFace: FONT, fontSize: 18, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle' });
         var ot = PTC.plain(PTC.quiz.optionText(qid, i));
-        slide.addText.apply(slide, T(ot, { x: x + 0.2, y: y + 0.05, w: tw - 1.1, h: th - 0.1, fontSize: ot.length > 110 ? 15 : ot.length > 90 ? 16 : ot.length > 50 ? 18 : 20, color: C.ink, valign: 'middle', fit: 'shrink' }));
+        slide.addText.apply(slide, T(ot, { x: fx(x + 0.2, tw - 1.1, x, tw), y: y + 0.05, w: tw - 1.1, h: th - 0.1, fontSize: ot.length > 110 ? 15 : ot.length > 90 ? 16 : ot.length > 50 ? 18 : 20, color: C.ink, valign: 'middle', fit: 'shrink' }));
       }
       var right = PTC.instructor && PTC.instructor.available() && PTC.quiz.correctChoice ? PTC.quiz.correctChoice(qid) : null;
       var qnotes = [];
@@ -1102,7 +1111,7 @@
         slide.addShape('roundRect', { x: SIDE.x + 0.1, y: y, w: SIDE.w - 0.42, h: modH, fill: { color: C.blue }, line: { color: C.blue, width: 0 }, rectRadius: 0.06 });
         unitPin(slide, y, modH);
       }
-      slide.addText(shortLabel(e.label, 30), { x: SIDE.x + 0.15, y: y, w: SIDE.w - 0.52, h: modH, fontFace: FONT, fontSize: 10.5, bold: true, color: isCur ? 'FFFFFF' : C.ink, align: 'right', rtlMode: true, lang: 'ar-SA', valign: 'middle' });
+      slide.addText(shortLabel(e.label, 30), { x: SIDE.x + 0.15, y: y, w: SIDE.w - 0.52, h: modH, fontFace: FONT, fontSize: 10.5, bold: true, color: isCur ? 'FFFFFF' : C.ink, align: ALIGN, rtlMode: RTL, lang: LANG, valign: 'middle' });
       linkArea(slide, SIDE.x + 0.1, y, SIDE.w - 0.2, modH, e.from, PTC.plain(e.label));
       y += modH + 0.04;
       if (!isCur) return;
@@ -1110,7 +1119,7 @@
         var here = num >= sec.from && num <= sec.to;
         if (here) slide.addShape('roundRect', { x: SIDE.x + 0.12, y: y + 0.01, w: SIDE.w - 0.4, h: lineH - 0.02, fill: { color: 'FBEDCC' }, line: { color: 'FBEDCC', width: 0 }, rectRadius: 0.05 });
         if (here) topicHand(slide, y, lineH);
-        slide.addText(shortLabel(sec.label, 34), { x: SIDE.x + 0.2, y: y, w: SIDE.w - 0.54, h: lineH, fontFace: FONT, fontSize: lineH >= 0.26 ? 9.5 : 8.5, bold: here, color: here ? C.blue : MUTED, align: 'right', rtlMode: true, lang: 'ar-SA', valign: 'middle' });
+        slide.addText(shortLabel(sec.label, 34), { x: SIDE.x + 0.2, y: y, w: SIDE.w - 0.54, h: lineH, fontFace: FONT, fontSize: lineH >= 0.26 ? 9.5 : 8.5, bold: here, color: here ? C.blue : MUTED, align: ALIGN, rtlMode: RTL, lang: LANG, valign: 'middle' });
         linkArea(slide, SIDE.x + 0.15, y, SIDE.w - 0.3, lineH, sec.from, PTC.plain(sec.label));
         y += lineH;
       });
@@ -1144,8 +1153,8 @@
     });
     var rh = Math.min(1.1, (CARD.h - 0.5) / rows.length);
     var y = CARD.y + Math.max(0.25, (CARD.h - rh * rows.length) / 2);
-    slide.addTable(rtlRows(rows), { x: CARD.x + 0.25, y: y, w: CARD.w - 0.5, colW: [1.1, CARD.w - 3.1, 1.5], rowH: rh, fontFace: FONT,
-      fontSize: 20, color: C.ink, align: 'right', rtlMode: true, border: { type: 'solid', pt: 0.75, color: C.line }, autoPage: false });
+    slide.addTable(rtlRows(rows), { x: CARD.x + 0.25, y: y, w: CARD.w - 0.5, colW: cols([1.1, CARD.w - 3.1, 1.5]), rowH: rh, fontFace: FONT,
+      fontSize: 20, color: C.ink, align: ALIGN, rtlMode: RTL, border: { type: 'solid', pt: 0.75, color: C.line }, autoPage: false });
   }
   function courseOverviewSlides(pptx, qrData) {
     var det = PTC.exportDetails();
@@ -1243,7 +1252,7 @@
       { text: PTC.tt('ui.export.thanks'), opts: { x: 2.6, y: 1.4, w: 8.8, h: 1.0, fontSize: 48, bold: true, color: 'FFFFFF' } },
       { text: PTC.identity.title(), opts: { x: 2.6, y: 2.5, w: 8.8, h: 1.2, fontSize: 26, bold: true, color: 'E7EDF6', fit: 'shrink' } },
       { text: PTC.plain(PTC.identity.copyrightHtml()), opts: { x: 2.6, y: 3.8, w: 8.8, h: 0.5, fontSize: 18, color: 'C9D2DF' } },
-      contact ? { text: contact, opts: { x: 2.6, y: 4.35, w: 8.8, h: 0.5, fontSize: 18, color: '5CC8E2', rtlMode: false, align: 'right' } } : null
+      contact ? { text: contact, opts: { x: 2.6, y: 4.35, w: 8.8, h: 0.5, fontSize: 18, color: '5CC8E2', rtlMode: false, align: ALIGN } } : null
     ].filter(Boolean), qrData, det);
   }
 
@@ -1278,6 +1287,7 @@
   }
 
   function fixSlideXml(slideXml) {
+    if (!RTL) return slideXml; // the bidi fixes below are for right-to-left decks only
     var cellsFixed = slideXml.replace(/<a:tc>[\s\S]*?<\/a:tc>/g, function (cell) {
       return cell.replace(/<a:pPr(?![^>]*\brtl=)/g, '<a:pPr rtl="1"').replace(/lang="en-US"/g, 'lang="ar-SA"');
     });
@@ -1329,10 +1339,11 @@
      in-browser presenter's recorder (views-present.js), so both show exactly the same slides */
   function buildDeck(pptx, mods, qrData, withOverview) {
     pptx.layout = 'LAYOUT_WIDE';
-    pptx.rtlMode = true;
+    RTL = PTC.dir !== 'ltr'; ALIGN = RTL ? 'right' : 'left'; LANG = RTL ? 'ar-SA' : 'en-US';
+    pptx.rtlMode = RTL;
     pptx.author = PTC.plain(PTC.identity.copyrightHtml());
     pptx.title = PTC.identity.title();
-    pptx.theme = { headFontFace: FONT, bodyFontFace: FONT, lang: 'ar-SA' };
+    pptx.theme = { headFontFace: FONT, bodyFontFace: FONT, lang: LANG };
     defineMaster(pptx, PTC.exportDetails());
     DECK = planDeck(mods, withOverview);
     var addSlide = pptx.addSlide.bind(pptx), counter = 0, prev = null;
